@@ -261,7 +261,7 @@
 </main>
 
 <footer>
-  Walking times are Google Maps estimates and can vary. Prices are estimates per person, all-in (1 starter, 1 main, 1 drink, tax &amp; 15% tip).<br>
+  Walking times are Google Maps estimates and can vary. Prices are estimates per person, including tax &amp; 15% tip; what each estimate covers is noted on its card.<br>
   See the restaurant candidates on the <a href="https://hrmxgo.github.io/pv-dinner-poll/" target="_blank" rel="noopener">Dinner Poll</a>.
 </footer>
 
@@ -321,7 +321,20 @@ const RESERVATIONS = [
     price: "~MXN 1,255–1,655/pp all-in",
     notes: []
   },
-  { date: "2026-12-28", dow: "Mon", dayNum: 28, mon: "Dec", label: "Mon, Dec 28", short: "Mon 12/28", guests: 10, status: "pending" },
+  {
+    date: "2026-12-28", dow: "Mon", dayNum: 28, mon: "Dec", label: "Mon, Dec 28", short: "Mon 12/28", guests: 10, status: "confirmed",
+    restaurant: "La Palapa Restaurant",
+    time: "21:00", timeLabel: "9:00 PM", durationMin: 120,
+    reservedUnder: "Pedro Mendez", confirmation: "376009", phone: "322 222 5225",
+    address: "Púlpito 105-3, Zona Romántica, Emiliano Zapata, 48380 Puerto Vallarta, Jal., Mexico",
+    website: "https://www.lapalapapv.com/",
+    walk: { min: 8, meters: 550, route: "via Olas Altas & Púlpito · mostly flat", alt: "Alt: 8 min, 550 m via Amapas" },
+    mapImg: "assets/la-palapa-walking.png",
+    walkingUrl: "https://www.google.com/maps/dir/?api=1&origin=Condominios+Plazamar,+L%C3%A1zaro+C%C3%A1rdenas+155,+Zona+Rom%C3%A1ntica,+Emiliano+Zapata,+48380+Puerto+Vallarta,+Jal.,+Mexico&destination=La+Palapa+Restaurant,+P%C3%BAlpito+105-3,+Zona+Rom%C3%A1ntica,+Emiliano+Zapata,+48380+Puerto+Vallarta,+Jal.,+Mexico&travelmode=walking",
+    price: "~MXN 875–1,225/pp food + tip (drinks extra)",
+    priceNote: "Food + tax & 15% tip; drinks extra",
+    notes: []
+  },
   {
     date: "2026-12-29", dow: "Tue", dayNum: 29, mon: "Dec", label: "Tue, Dec 29", short: "Tue 12/29", guests: 10, status: "confirmed",
     restaurant: "Mar Y Vino",
@@ -347,7 +360,19 @@ const RESERVATIONS = [
     price: "~MXN 1,200–1,655/pp all-in",
     notes: ["On Isla Río Cuale."]
   },
-  { date: "2026-12-31", dow: "Thu", dayNum: 31, mon: "Dec", label: "Thu, Dec 31", short: "Thu 12/31", guests: 3, status: "pending", tag: "New Year's Eve", emoji: "🎆" },
+  {
+    date: "2026-12-31", dow: "Thu", dayNum: 31, mon: "Dec", label: "Thu, Dec 31", short: "Thu 12/31", guests: 3, status: "confirmed", tag: "New Year's Eve", emoji: "🎆",
+    restaurant: "Restaurante Icú",
+    time: "21:30", timeLabel: "9:30 PM", durationMin: 120,
+    reservedUnder: "Pedro Mendez", confirmation: "10358", phone: "322 352 3248",
+    address: "Venustiano Carranza 210, Zona Romántica, Emiliano Zapata, 48380 Puerto Vallarta, Jal., Mexico",
+    website: "https://restauranteicu.com/",
+    walk: { min: 2, meters: 180, route: "via Lázaro Cárdenas & Pino Suárez · mostly flat", alt: "" },
+    mapImg: "assets/icu-walking.png",
+    walkingUrl: "https://www.google.com/maps/dir/?api=1&origin=Condominios+Plazamar,+L%C3%A1zaro+C%C3%A1rdenas+155,+Zona+Rom%C3%A1ntica,+Emiliano+Zapata,+48380+Puerto+Vallarta,+Jal.,+Mexico&destination=IC%C3%9A,+Venustiano+Carranza+210,+Zona+Rom%C3%A1ntica,+Emiliano+Zapata,+48380+Puerto+Vallarta,+Jal.,+Mexico&travelmode=walking",
+    price: "~MXN 970–1,230/pp all-in (tastings MXN 1,050 / 1,450)",
+    notes: []
+  },
   { date: "2027-01-01", dow: "Fri", dayNum: 1,  mon: "Jan", label: "Fri, Jan 1",  short: "Fri 1/1",   guests: 3, status: "pending", tag: "New Year's Day", emoji: "🥂" }
 ];
 
@@ -408,7 +433,7 @@ function confirmedCard(r) {
       '<dl class="row">' +
         '<dt>Address</dt><dd><div class="addrline"><span>' + esc(r.address) + '</span><button type="button" class="btn small" data-copy="' + r.date + '">📋 Copy Address</button></div></dd>' +
         (bookingHtml(r) ? '<dt>Booking</dt><dd>' + bookingHtml(r) + '</dd>' : '') +
-        '<dt>Est. price</dt><dd><span class="price">' + esc(r.price) + '</span><br><span style="color:var(--muted);font-size:13.5px">1 starter, 1 main, 1 drink, tax &amp; 15% tip</span></dd>' +
+        '<dt>Est. price</dt><dd><span class="price">' + esc(r.price) + '</span><br><span style="color:var(--muted);font-size:13.5px">' + esc(r.priceNote || "1 starter, 1 main, 1 drink, tax & 15% tip") + '</span></dd>' +
         (notes ? '<dt>Notes</dt><dd>' + notes + '</dd>' : '') +
       '</dl>' +
       '<div class="map">' +
