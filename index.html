@@ -248,7 +248,6 @@
   <!-- Nights -->
   <section class="block" aria-labelledby="nightsTitle">
     <div class="sec-head"><h2 id="nightsTitle">Dinner Nights</h2></div>
-    <p class="viewlabel" id="viewLabel" aria-live="polite"></p>
     <div class="list" id="list"></div>
   </section>
 </main>
@@ -433,11 +432,9 @@ function confirmedCard(r) {
       '</div>' +
       '<div class="rname"><h3>' + esc(r.restaurant) + '</h3>' + (r.website ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener">Website ↗</a>' : '') + '</div>' +
       '<div class="walk"><span class="big" aria-hidden="true">🚶</span><div>' +
-        '<div class="t">' + r.walk.min + ' min walk · ' + r.walk.meters + ' m from the penthouse</div>' +
-        '<div class="s">' + esc(r.walk.route) + (r.walk.alt ? ' · ' + esc(r.walk.alt) : '') + '</div>' +
+        '<div class="t">' + r.walk.min + ' min walk</div>' +
       '</div></div>' +
       '<dl class="row">' +
-        '<dt>Address</dt><dd><div class="addrline"><span>' + esc(r.address) + '</span><button type="button" class="btn small" data-copy="' + r.date + '">📋 Copy Address</button></div></dd>' +
         (bookingHtml(r) ? '<dt>Booking</dt><dd>' + bookingHtml(r) + '</dd>' : '') +
         '<dt>Est. price</dt><dd><span class="price">' + esc(r.price) + '</span><br><span style="color:var(--muted);font-size:13.5px">' + esc(r.priceNote || "1 starter, 1 main, 1 drink, tax & 15% tip") + '</span></dd>' +
         (notes ? '<dt>Notes</dt><dd>' + notes + '</dd>' : '') +
@@ -488,7 +485,6 @@ function renderList() {
     label = 'Showing <b>all ' + items.length + ' nights</b>, in date order.';
   }
   $("#list").innerHTML = items.map(r => isConf(r) ? confirmedCard(r) : pendingCard(r)).join("");
-  $("#viewLabel").innerHTML = label;
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(view !== "day" && b.dataset.view === view)));
   document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", String(view === "day" && b.dataset.date === selected)));
 }
