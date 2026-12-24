@@ -701,6 +701,7 @@ function init() {
   const h = decodeURIComponent(location.hash.replace("#", ""));
   if (byDate(h)) { view = "day"; selected = h; }
   else if (h === "confirmed" || h === "pending") view = h;
+  else if (!h) { view = "day"; selected = RESERVATIONS[0].date; }   // default: open the first night (Sat, Dec 26)
   renderList();
 
   $("#calGrid").addEventListener("click", e => {
