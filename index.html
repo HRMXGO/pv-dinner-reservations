@@ -222,14 +222,6 @@
         <span><i style="background:#d9a12b"></i>Pending booking</span>
       </div>
     </div>
-
-    <div class="toolbar">
-      <div class="seg" role="group" aria-label="Which nights to show">
-        <button type="button" data-view="all" aria-pressed="true">View All Nights <span class="n" id="nAll"></span></button>
-        <button type="button" data-view="confirmed" aria-pressed="false">Confirmed Only <span class="n" id="nConf"></span></button>
-        <button type="button" data-view="pending" aria-pressed="false">Pending <span class="n" id="nPend"></span></button>
-      </div>
-    </div>
   </section>
 
   <!-- Penthouse base -->
@@ -485,15 +477,11 @@ function renderList() {
     label = 'Showing <b>all ' + items.length + ' nights</b>, in date order.';
   }
   $("#list").innerHTML = items.map(r => isConf(r) ? confirmedCard(r) : pendingCard(r)).join("");
-  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(view !== "day" && b.dataset.view === view)));
   document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", String(view === "day" && b.dataset.date === selected)));
 }
 
 function renderSummary() {
   const conf = RESERVATIONS.filter(isConf);
-  $("#nAll").textContent = "(" + RESERVATIONS.length + ")";
-  $("#nConf").textContent = "(" + conf.length + ")";
-  $("#nPend").textContent = "(" + (RESERVATIONS.length - conf.length) + ")";
 }
 
 function setView(v, date, opts = {}) {
@@ -705,10 +693,6 @@ function init() {
     const d = b.dataset.date;
     if (view === "day" && selected === d) setView("all", null, { scroll: false });
     else setView("day", d, { scroll: true });
-  });
-  document.querySelector(".seg").addEventListener("click", e => {
-    const b = e.target.closest("button[data-view]"); if (!b) return;
-    setView(b.dataset.view, null, { scroll: false });
   });
   $("#list").addEventListener("click", e => {
     const c = e.target.closest("[data-copy]"); if (c) { handleCopy(c); return; }
