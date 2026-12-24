@@ -35,7 +35,7 @@
   .top .wrap{position:relative; z-index:1; padding:0}
   .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; font-weight:700}
   h1{margin:4px 0 6px; font-size:clamp(24px,5.5vw,36px); line-height:1.15; letter-spacing:-.01em}
-  .trip-dates{margin:0 0 14px; font-size:15px; opacity:.92}
+  .trip-dates{margin:0; font-size:15px; opacity:.92}
   .top-links{display:flex; flex-wrap:wrap; gap:8px}
   .top-links a{display:inline-flex; align-items:center; gap:6px; color:#fff; text-decoration:none; font-weight:600; font-size:14px;
     background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); padding:8px 13px; border-radius:999px; min-height:40px}
@@ -92,7 +92,8 @@
   /* Penthouse */
   .base{padding:16px; display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; border-left:5px solid var(--terra)}
   .base .icon{width:48px; height:48px; border-radius:14px; background:var(--terra-soft); display:grid; place-items:center; font-size:24px}
-  .base h2{margin:0; font-size:18px}
+  .base h2{margin:0 0 10px; font-size:18px}
+  .base > div{align-self:center}
   .base .tag{font-weight:600; color:var(--terra); font-size:14px}
   .base .addr{margin:4px 0 10px; color:var(--ink)}
   .base .hint{margin:8px 0 0; font-size:13px; color:var(--muted)}
@@ -202,10 +203,6 @@
     <div class="eyebrow">Group trip · Zona Romántica</div>
     <h1>Puerto Vallarta Dinners — Reservations</h1>
     <p class="trip-dates">Dec 26, 2026 – Jan 1, 2027 · All times are Puerto Vallarta local time</p>
-    <nav class="top-links" aria-label="Trip links">
-      <a href="https://hrmxgo.github.io/pv-dinner-poll/" target="_blank" rel="noopener">🗳️ Dinner Poll ↗</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Condominios+Plazamar,+L%C3%A1zaro+C%C3%A1rdenas+155,+Zona+Rom%C3%A1ntica,+Emiliano+Zapata,+48380+Puerto+Vallarta,+Jal.,+Mexico" target="_blank" rel="noopener">📍 Our penthouse on Google Maps ↗</a>
-    </nav>
   </div>
 </header>
 
@@ -215,7 +212,7 @@
     <div class="card cal">
       <div class="cal-head">
         <div>
-          <h2 id="calTitle">🗓️ Trip Calendar</h2>
+          <h2 id="calTitle">🗓️ Dinners Calendar</h2>
           <p class="cal-sub">Tap any day to see that night's dinner details.</p>
         </div>
       </div>
@@ -232,7 +229,6 @@
         <button type="button" data-view="confirmed" aria-pressed="false">Confirmed Only <span class="n" id="nConf"></span></button>
         <button type="button" data-view="pending" aria-pressed="false">Pending <span class="n" id="nPend"></span></button>
       </div>
-      <div class="summary" id="summary" aria-live="polite"></div>
     </div>
   </section>
 
@@ -242,12 +238,9 @@
       <div class="icon" aria-hidden="true">🏠</div>
       <div>
         <h2 id="baseTitle">Condominios Plazamar <span class="tag">· Our Penthouse</span></h2>
-        <p class="addr" id="baseAddr"></p>
         <div class="btns">
-          <button type="button" class="btn" data-copy="base">📋 Copy Address</button>
           <a class="btn primary" id="baseMaps" target="_blank" rel="noopener">🗺️ Open in Google Maps</a>
         </div>
-        <p class="hint">Walking times below are measured from here.</p>
       </div>
     </div>
   </section>
@@ -492,9 +485,6 @@ function renderSummary() {
   $("#nAll").textContent = "(" + RESERVATIONS.length + ")";
   $("#nConf").textContent = "(" + conf.length + ")";
   $("#nPend").textContent = "(" + (RESERVATIONS.length - conf.length) + ")";
-  $("#summary").innerHTML =
-    '<span class="chip">✅ <b>' + conf.length + ' of ' + RESERVATIONS.length + '</b> nights confirmed</span>' +
-    conf.map(r => '<span class="chip">🚶 ' + esc(r.short) + ' ' + esc(r.restaurant) + ' · <b>' + r.walk.min + ' min</b></span>').join("");
 }
 
 function setView(v, date, opts = {}) {
@@ -691,7 +681,6 @@ function initLB() {
 
 /* ---------- Wiring ---------- */
 function init() {
-  $("#baseAddr").textContent = PENTHOUSE.address;
   $("#baseMaps").href = PENTHOUSE.mapsUrl;
 
   renderCalendar(); renderSummary();
@@ -716,7 +705,6 @@ function init() {
     const i = e.target.closest("[data-ics]"); if (i) { downloadICS(byDate(i.dataset.ics)); return; }
     const m = e.target.closest(".mapbtn"); if (m) { openLB(m.dataset.img, m.dataset.title, m); }
   });
-  document.querySelector('[data-copy="base"]').addEventListener("click", e => handleCopy(e.currentTarget));
   initLB();
 }
 init();
